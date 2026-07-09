@@ -1,31 +1,28 @@
-let nick = "heroi";
-let exp = 5000;
-let nivel;
+let saldo = ranking(10, 5);
 
-if (exp <= 1000) {
-    nivel = "Ferro"
-    ;
-}
-else if (exp > 1000 && exp <= 2000) {
-    nivel = "Bronze";
-}
-else if (exp > 2000 && exp <= 5000) {
-    nivel = "Prata";
-}
-else if (exp > 5000 && exp <= 7000) { 
-    nivel = "Ouro";
-}
-else if (exp > 7000 && exp <= 8000) {
-    nivel = "Platina";
-}
-else if (exp > 8000 && exp <= 9000) {
-    nivel = "Ascendente";
-}
-else if (exp > 9000 && exp <= 10000) {
-    nivel = "Imortal";
-}   
-else {
-    nivel = "Radiante";
-}
+function ranking (vit,derr){
+    let total = vit - derr;
+    let nivel;
 
-console.log("o Heroi de nome " + nick + " tem " + exp + " de experiencia e esta no nivel " + nivel);    
+    if (total < 0) {
+        nivel = "Derrotado";
+    } else if (total >= 0 && total <= 5) {
+        nivel = "Ferro";
+    } else if (total > 5 && total <= 10) {
+        nivel = "Bronze";
+    } else if (total > 10 && total <= 15) {
+        nivel = "Prata";
+    } else if (total > 15 && total <= 20) {
+        nivel = "Ouro";
+    } else if (total > 20 && total <= 25) {
+        nivel = "Platina";
+    } else if (total > 25 && total <= 30) {
+        nivel = "Ascendente";
+    } else if (total > 30 && total <= 35) {
+        nivel = "Imortal";
+    } else {
+        nivel = "Radiante";
+    }
+
+    return nivel;
+}
